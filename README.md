@@ -1,0 +1,72 @@
+# Cuaderno de Recetas · React
+
+Trabajo por parejas de **Desarrollo Web en Entorno Cliente** (2.º DAW, Centro Aria). Es una de las tres webs del trabajo «Una web, tres frameworks».
+
+**Pareja:** José Luis Martínez Fernández y Daniel López Cañete
+
+**Tema:** recetario. Permite buscar recetas por nombre o ingrediente, filtrarlas por categoría, marcar favoritas y añadir recetas propias.
+
+![Captura de la aplicación en escritorio](docs/captura-escritorio.png)
+
+## Qué hace
+
+- Lista de recetas con su categoría, tiempo e ingredientes.
+- Buscador por nombre **o ingrediente**. No distingue tildes, así que «calabacin» encuentra «calabacín».
+- Filtro por categoría (Entrante, Principal, Postre) y casilla «Solo favoritas».
+- Botón de favorita (♥) en cada tarjeta. El contador de la cabecera se actualiza al momento.
+- Formulario para añadir recetas con validación visible: nombre de al menos 3 letras y que no esté repetido, minutos entre 1 y 600, y al menos 2 ingredientes.
+- Las recetas añadidas por el usuario se pueden borrar.
+- Mensaje «No hay recetas con…» cuando el filtro no encuentra nada, con un botón para quitar los filtros.
+- Las recetas y las favoritas se guardan en `localStorage` y siguen ahí al recargar.
+- Diseño propio, adaptado a móvil.
+
+## Cómo arrancarla
+
+Requisitos: Node.js 20.19 o superior (recomendado 22 LTS) y npm.
+
+```bash
+git clone https://github.com/mafej65y-afk/react-framework-jl-dani.git
+cd react-framework-jl-dani
+npm install
+npm run dev
+```
+
+Abre la dirección que muestra la terminal (normalmente http://localhost:5173).
+
+Para generar la versión de producción: `npm run build`.
+
+## Estructura
+
+```
+src/
+├── App.jsx                     # Estado principal, filtros y localStorage
+├── main.jsx                    # Punto de entrada
+├── estilos.css                 # Estilos propios
+├── datos/recetasIniciales.js   # Recetas de partida y categorías
+├── utils/almacen.js            # leer/guardar en localStorage y normalizar texto
+└── components/
+    ├── Cabecera.jsx            # Título y contadores (recibe props)
+    ├── Buscador.jsx            # Campo de búsqueda, chips de categoría, solo favoritas
+    ├── ListaRecetas.jsx        # Recorre el array con map y key
+    ├── TarjetaReceta.jsx       # Una receta; avisa al padre al marcar favorita o borrar
+    ├── SinResultados.jsx       # Vista cuando no hay coincidencias
+    └── FormularioReceta.jsx    # Formulario controlado con validación
+```
+
+## Dónde se cumple cada requisito
+
+| # | Requisito | Dónde |
+|---|-----------|-------|
+| 1 | 4 o más componentes propios | `src/components/` (6 componentes) |
+| 2 | Padre → hijo | `ListaRecetas` pasa `receta` y `esFavorita` a `TarjetaReceta` |
+| 3 | Hijo → padre | `TarjetaReceta` llama a `onAlternarFavorita(id)`; `FormularioReceta` llama a `onAnadir(receta)` |
+| 4 | Estado visible | `useState` de favoritas → contador «Favoritas» de la cabecera |
+| 5 | Lista con clave única | `recetas.map(...)` con `key={receta.id}` |
+| 6 | Formulario controlado y validación | `FormularioReceta.jsx` (`value` + `onChange`, mensajes en rojo) |
+| 7 | Contenido condicional | `SinResultados`, mensaje de éxito y botón «Borrar» solo en recetas propias |
+| 8 | Persistencia | `localStorage` (`recetario.recetas` y `recetario.favoritas`) |
+| 9 | Estilos propios | `src/estilos.css`, sin la plantilla de Vite |
+
+## En móvil
+
+<img src="docs/captura-movil.png" alt="Captura de la aplicación en móvil" width="300">
