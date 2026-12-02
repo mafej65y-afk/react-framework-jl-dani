@@ -18,7 +18,14 @@ Trabajo por parejas de **Desarrollo Web en Entorno Cliente** (2.º DAW, Centro A
 - Las recetas añadidas por el usuario se pueden borrar.
 - Mensaje «No hay recetas con…» cuando el filtro no encuentra nada, con un botón para quitar los filtros.
 - Las recetas y las favoritas se guardan en `localStorage` y siguen ahí al recargar.
-- Diseño propio, adaptado a móvil.
+
+## Diseño y accesibilidad
+
+- Diseño propio adaptado a móvil, tableta y escritorio (probado a 390, 768 y 1280 px de ancho).
+- En móvil, el botón «+ Añadir receta» de la cabecera lleva directamente al formulario, que queda debajo de la lista.
+- Botones de al menos 40–44 px de alto para pulsarlos con el dedo.
+- Foco visible del color de la web al navegar con el teclado (Tab).
+- Si el sistema pide «reducir movimiento», se desactivan las animaciones.
 
 ## Cómo arrancarla
 
