@@ -43,6 +43,28 @@ textarea {
   color: inherit;
 }
 
+/* Foco visible y del mismo color en toda la web cuando se navega con teclado */
+:focus-visible {
+  outline: 3px solid var(--tomate);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Respeta a quien pide menos animaciones en su sistema */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
 .visualmente-oculto {
   position: absolute;
   width: 1px;
@@ -127,6 +149,23 @@ textarea {
   color: var(--tomate);
 }
 
+/* Botón que lleva al formulario: solo hace falta cuando el formulario queda debajo de la lista */
+.cabecera__accion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  background: var(--tomate);
+  color: var(--papel-claro);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cabecera__accion:hover {
+  background: var(--tomate-oscuro);
+}
+
 /* ---------- Distribución en dos columnas ---------- */
 .contenido {
   display: grid;
@@ -143,6 +182,10 @@ textarea {
   .columna-formulario {
     position: sticky;
     top: 1.5rem;
+  }
+
+  .cabecera__accion {
+    display: none;
   }
 }
 
@@ -171,7 +214,8 @@ textarea {
 }
 
 .chip {
-  padding: 0.35rem 0.9rem;
+  min-height: 40px;
+  padding: 0.35rem 1rem;
   border: 1px solid var(--tinta);
   border-radius: 999px;
   background: transparent;
@@ -192,6 +236,7 @@ textarea {
 .interruptor {
   display: inline-flex;
   align-items: center;
+  min-height: 40px;
   gap: 0.4rem;
   margin-left: auto;
   font-size: 0.9rem;
@@ -265,13 +310,14 @@ textarea {
 }
 
 .corazon {
-  width: 2.2rem;
-  height: 2.2rem;
+  /* 44 px: tamaño mínimo cómodo para pulsar con el dedo */
+  width: 2.75rem;
+  height: 2.75rem;
   border: 1px solid var(--linea);
   border-radius: 50%;
   background: var(--papel);
   color: var(--tomate);
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   line-height: 1;
   cursor: pointer;
   transition: transform 0.15s ease;
@@ -319,8 +365,9 @@ textarea {
 
 .tarjeta__borrar {
   align-self: flex-start;
+  min-height: 44px;
   margin-top: auto;
-  padding: 0.85rem 0 0;
+  padding: 0.6rem 0 0;
   border: none;
   background: none;
   color: var(--tinta-suave);
@@ -349,10 +396,16 @@ textarea {
 
 /* ---------- Formulario ---------- */
 .formulario {
+  /* Deja aire arriba al llegar con el enlace «+ Añadir receta» */
+  scroll-margin-top: 1rem;
   padding: 1.4rem;
   background: var(--papel-claro);
   border: 1px solid var(--linea);
   box-shadow: 6px 6px 0 var(--papel-oscuro);
+}
+
+.formulario:focus {
+  outline: none;
 }
 
 .formulario__titulo {
@@ -383,6 +436,7 @@ textarea {
 .campo input,
 .campo select,
 .campo textarea {
+  min-height: 44px;
   padding: 0.6rem 0.7rem;
   font-weight: 400;
   background: var(--papel);
@@ -463,6 +517,10 @@ textarea {
 
   .cabecera__datos div {
     flex: 1;
+  }
+
+  .cabecera__accion {
+    width: 100%;
   }
 
   .interruptor {

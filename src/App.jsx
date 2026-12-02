@@ -6,6 +6,9 @@ import FormularioReceta from './components/FormularioReceta.jsx'
 import { recetasIniciales, CATEGORIAS } from './datos/recetasIniciales.js'
 import { leer, guardar, normalizar } from './utils/almacen.js'
 
+// Componente raíz. Guarda todo el estado de la web y lo reparte así:
+//   App ──props──▶ Cabecera, Buscador, FormularioReceta y ListaRecetas (que pinta cada TarjetaReceta)
+//   Los hijos no cambian el estado: llaman a funciones de App (callbacks) y App lo actualiza.
 function App() {
   // Estado principal. La función dentro de useState solo se ejecuta la primera vez,
   // así leemos localStorage una única vez al arrancar.

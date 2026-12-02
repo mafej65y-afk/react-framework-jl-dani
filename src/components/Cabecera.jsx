@@ -17,6 +17,11 @@ function Cabecera({ totalRecetas, totalFavoritas }) {
           <dd className="cabecera__favoritas">{totalFavoritas}</dd>
         </div>
       </dl>
+
+      {/* Enlace al formulario: en móvil el formulario queda debajo de la lista. Se oculta con CSS en escritorio. */}
+      <a className="cabecera__accion" href="#nueva-receta">
+        + Añadir receta
+      </a>
     </header>
   )
 }

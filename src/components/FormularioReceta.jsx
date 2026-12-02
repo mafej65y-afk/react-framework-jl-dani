@@ -67,7 +67,7 @@ function FormularioReceta({ categorias, nombresExistentes, onAnadir }) {
   const error = (campo) => (intentado ? errores[campo] : undefined)
 
   return (
-    <form className="formulario" onSubmit={enviar} noValidate>
+    <form id="nueva-receta" className="formulario" onSubmit={enviar} noValidate tabIndex={-1}>
       <h2 className="formulario__titulo">Añadir receta</h2>
 
       <label className="campo">
