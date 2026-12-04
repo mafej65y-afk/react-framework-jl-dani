@@ -77,3 +77,8 @@ src/
 ## En móvil
 
 <img src="docs/captura-movil.png" alt="Captura de la aplicación en móvil" width="300">
+
+## Reparto del trabajo
+
+- **José Luis Martínez Fernández:** [qué hizo: estructura del proyecto, App.jsx y el estado, persistencia en localStorage…]
+- **Daniel López Cañete:** [qué hizo: el formulario con validación, los estilos, el README, los comentarios del código…]
