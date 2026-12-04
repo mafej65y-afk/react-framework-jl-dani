@@ -25,7 +25,8 @@ function App() {
   useEffect(() => guardar('recetario.favoritas', favoritas), [favoritas])
 
   // Callbacks que reciben los hijos para avisar al padre (comunicación hijo → padre).
-  function alternarFavorita(id) {
+    function alternarFavorita(id) {
+    // Si ya es favorita la quita y si no la añade. Se crea un array nuevo en vez de modificar el anterior.
     setFavoritas((actuales) =>
       actuales.includes(id) ? actuales.filter((f) => f !== id) : [...actuales, id],
     )
@@ -35,8 +36,9 @@ function App() {
     setRecetas((actuales) => [nueva, ...actuales])
   }
 
-  function borrarReceta(id) {
+    function borrarReceta(id) {
     setRecetas((actuales) => actuales.filter((r) => r.id !== id))
+    // También se quita de favoritas para no dejar guardado el id de una receta que ya no existe.
     setFavoritas((actuales) => actuales.filter((f) => f !== id))
   }
 
@@ -55,6 +57,7 @@ function App() {
       receta.ingredientes.some((ing) => normalizar(ing).includes(busqueda))
     const coincideCategoria = categoria === 'Todas' || receta.categoria === categoria
     const coincideFavorita = !soloFavoritas || favoritas.includes(receta.id)
+    // Una receta se ve solo si cumple los tres filtros a la vez.
     return coincideTexto && coincideCategoria && coincideFavorita
   })
 

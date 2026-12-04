@@ -38,20 +38,21 @@ function FormularioReceta({ categorias, nombresExistentes, onAnadir }) {
 
   const errores = validar(datos, nombresExistentes)
   const hayErrores = Object.keys(errores).length > 0
-
+  // Un solo manejador para todos los campos: el atributo name dice qué propiedad cambiar.
   function cambiar(e) {
     const { name, value } = e.target
     setDatos({ ...datos, [name]: value })
     setMensaje('')
   }
 
-  function enviar(e) {
+   function enviar(e) {
+    // Evita que el navegador recargue la página al enviar el formulario.
     e.preventDefault()
     setIntentado(true)
     if (hayErrores) return
 
     onAnadir({
-      id: 'r-' + Date.now(),
+      id: 'r-' + Date.now(), // Date.now() cambia cada milisegundo, así el id no se repite.
       nombre: datos.nombre.trim(),
       categoria: datos.categoria,
       minutos: Number(datos.minutos),
