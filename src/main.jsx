@@ -1,12 +1,14 @@
-import { StrictMode } from 'react'
+﻿import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router'
 import './estilos.css'
 import App from './App.jsx'
 
-// Punto de entrada: monta App dentro del <div id="root"> de index.html.
-// StrictMode avisa de fallos solo mientras desarrollamos.
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    {/* BrowserRouter permite que la web tenga varias páginas, cada una con su dirección */}
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
   </StrictMode>,
 )

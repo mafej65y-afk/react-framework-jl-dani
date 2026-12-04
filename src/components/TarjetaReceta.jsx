@@ -1,3 +1,5 @@
+import { Link } from 'react-router'
+
 // Recibe una receta por props (padre → hijo) y avisa al padre cuando se pulsa
 // el corazón o el botón de borrar (hijo → padre).
 function TarjetaReceta({ receta, esFavorita, onAlternarFavorita, onBorrar }) {
@@ -14,7 +16,7 @@ function TarjetaReceta({ receta, esFavorita, onAlternarFavorita, onBorrar }) {
           aria-label={esFavorita ? `Quitar ${receta.nombre} de favoritas` : `Marcar ${receta.nombre} como favorita`}
           onClick={() => onAlternarFavorita(receta.id)}
         >
-          {esFavorita ? '♥' : '♡'}
+          {esFavorita ? '♥️' : '♡'}
         </button>
       </div>
 
@@ -27,12 +29,19 @@ function TarjetaReceta({ receta, esFavorita, onAlternarFavorita, onBorrar }) {
         ))}
       </ul>
 
-      {/* Solo las recetas añadidas por el usuario se pueden borrar */}
-      {receta.propia && (
-        <button type="button" className="tarjeta__borrar" onClick={() => onBorrar(receta.id)}>
-          Borrar receta
-        </button>
-      )}
+      <div className="tarjeta__pie">
+        {/* Link cambia de página sin recargar: va a la ruta /receta/:id de esta receta */}
+        <Link className="tarjeta__enlace" to={`/receta/${receta.id}`}>
+          Ver receta →
+        </Link>
+
+        {/* Solo las recetas añadidas por el usuario se pueden borrar */}
+        {receta.propia && (
+          <button type="button" className="tarjeta__borrar" onClick={() => onBorrar(receta.id)}>
+            Borrar receta
+          </button>
+        )}
+      </div>
     </article>
   )
 }
