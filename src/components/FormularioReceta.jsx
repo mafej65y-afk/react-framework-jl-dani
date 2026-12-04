@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { normalizar } from '../utils/almacen.js'
 
-const VACIO = { nombre: '', categoria: 'Principal', minutos: '', ingredientes: '' }
+const VACIO = { nombre: '', categoria: 'Principal', minutos: '', ingredientes: '', pasos: '' }
 
 // Comprueba los datos y devuelve un objeto con un mensaje por cada campo incorrecto.
 function validar(datos, nombresExistentes) {
@@ -28,6 +28,14 @@ function separarIngredientes(texto) {
     .map((i) => i.trim().toLowerCase())
     .filter((i) => i !== '')
   return [...new Set(lista)]
+}
+// Un paso por línea: "Pelar las patatas\nFreírlas" → ['Pelar las patatas', 'Freírlas'] (sin vacíos ni repetidos)
+function separarPasos(texto) {
+  const pasos = texto
+    .split('\n')
+    .map((p) => p.trim())
+    .filter((p) => p !== '')
+  return [...new Set(pasos)]
 }
 
 function FormularioReceta({ categorias, nombresExistentes, onAnadir }) {
@@ -57,6 +65,7 @@ function FormularioReceta({ categorias, nombresExistentes, onAnadir }) {
       categoria: datos.categoria,
       minutos: Number(datos.minutos),
       ingredientes: separarIngredientes(datos.ingredientes),
+      pasos: separarPasos(datos.pasos),
       propia: true,
     })
     setMensaje(`«${datos.nombre.trim()}» se ha añadido al cuaderno.`)
@@ -123,7 +132,16 @@ function FormularioReceta({ categorias, nombresExistentes, onAnadir }) {
         />
         {error('ingredientes') && <small className="campo__error">{error('ingredientes')}</small>}
       </label>
-
+       <label className="campo">
+        <span>Pasos (opcional, uno por línea)</span>
+        <textarea
+          name="pasos"
+          rows="4"
+          value={datos.pasos}
+          onChange={cambiar}
+          placeholder={'Cortar la berenjena en bastones\nRebozar y freír\nServir con miel de caña'}
+        />
+      </label>
       <button type="submit" className="boton">
         Guardar receta
       </button>
