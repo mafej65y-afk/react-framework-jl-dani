@@ -108,6 +108,10 @@ textarea {
   line-height: 1;
   letter-spacing: -0.01em;
 }
+.cabecera__titulo a {
+  color: inherit;
+  text-decoration: none;
+}
 
 .cabecera__lema {
   margin: 0;
@@ -379,7 +383,33 @@ textarea {
 .tarjeta__borrar:hover {
   color: var(--error);
 }
+/* Pie de la tarjeta: enlace a la receta a la izquierda y «Borrar» a la derecha */
+.tarjeta__pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.6rem;
+}
 
+.tarjeta_pie .tarjeta_borrar {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.tarjeta__enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-categoria);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.tarjeta__enlace:hover {
+  text-decoration: underline;
+}
 /* ---------- Sin resultados ---------- */
 .sin-resultados {
   padding: 2.5rem 1.5rem;
@@ -504,7 +534,119 @@ textarea {
   color: var(--tinta-suave);
   text-align: center;
 }
+/* ---------- Página de detalle de una receta ---------- */
+.detalle {
+  --color-categoria: var(--aceituna);
+  margin: 1.5rem 0 2.5rem;
+  padding: 1.5rem;
+  background: var(--papel-claro);
+  border: 1px solid var(--linea);
+  border-top: 8px solid var(--color-categoria);
+}
 
+.detalle--principal {
+  --color-categoria: var(--tomate);
+}
+
+.detalle--postre {
+  --color-categoria: var(--azafran);
+}
+
+.detalle--vacio {
+  text-align: center;
+  border-top-color: var(--linea);
+}
+
+.detalle__volver {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--tinta-suave);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.detalle__volver:hover {
+  color: var(--tinta);
+  text-decoration: underline;
+}
+
+.detalle__cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed var(--linea);
+}
+
+.detalle__categoria {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-categoria);
+}
+
+.detalle__titulo {
+  margin: 0.3rem 0 0;
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  line-height: 1.1;
+}
+
+.detalle__cuerpo {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.detalle__subtitulo {
+  margin: 0 0 0.6rem;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+}
+
+.detalle__ingredientes {
+  margin: 0;
+  padding-left: 1.2rem;
+  line-height: 1.7;
+}
+
+.detalle__pasos {
+  margin: 0;
+  padding-left: 1.4rem;
+  line-height: 1.6;
+}
+
+.detalle__pasos li + li {
+  margin-top: 0.6rem;
+}
+
+.detalle__sin-pasos {
+  margin: 0;
+  font-style: italic;
+  color: var(--tinta-suave);
+}
+
+.boton--enlace {
+  display: inline-block;
+  width: auto;
+  text-decoration: none;
+}
+
+/* En pantallas anchas, ingredientes y preparación van en dos columnas */
+@media (min-width: 760px) {
+  .detalle {
+    padding: 2rem 2.25rem;
+  }
+
+  .detalle__cuerpo {
+    grid-template-columns: 1fr 2fr;
+    gap: 2.5rem;
+  }
+}
 /* ---------- Móvil ---------- */
 @media (max-width: 560px) {
   .cabecera {
