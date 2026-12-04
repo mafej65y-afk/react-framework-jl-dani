@@ -18,7 +18,21 @@ Trabajo por parejas de **Desarrollo Web en Entorno Cliente** (2.º DAW, Centro A
 - Las recetas añadidas por el usuario se pueden borrar.
 - Mensaje «No hay recetas con…» cuando el filtro no encuentra nada, con un botón para quitar los filtros.
 - Las recetas y las favoritas se guardan en `localStorage` y siguen ahí al recargar.
+markdown
+- Página de cada receta, con sus ingredientes y los pasos de preparación. Se abre con «Ver receta →».
+- El formulario permite escribir los pasos de una receta nueva, uno por línea.
 
+## Páginas (React Router)
+
+| Dirección | Página |
+|-----------|--------|
+| / | Buscador, lista de recetas y formulario |
+| /receta/:id | Detalle de una receta: ingredientes y pasos (DetalleReceta.jsx) |
+| Cualquier otra | Aviso de que la página no existe (PaginaNoEncontrada.jsx) |
+
+El router se activa en main.jsx con <BrowserRouter>, y las rutas están en App.jsx con <Routes> y <Route>. Las tarjetas enlazan a cada receta con <Link>, y DetalleReceta lee el id de la dirección con useParams().
+
+Fíjate en que justo encima de ## Diseño y accesibilidad hay una línea en blanco. Lo que pegas tiene que quedar después de la última línea con guion de la lista «Qué hace» (la que termina en «…siguen ahí al recargar.»), sin línea en blanco entre medias.
 ## Diseño y accesibilidad
 
 - Diseño propio adaptado a móvil, tableta y escritorio (probado a 390, 768, 1024 y 1280 px de ancho).
@@ -57,14 +71,17 @@ src/
     ├── ListaRecetas.jsx        # Recorre el array con map y key
     ├── TarjetaReceta.jsx       # Una receta; avisa al padre al marcar favorita o borrar
     ├── SinResultados.jsx       # Vista cuando no hay coincidencias
-    └── FormularioReceta.jsx    # Formulario controlado con validación
+    ├── FormularioReceta.jsx    # Formulario controlado con validación
+    ├── DetalleReceta.jsx       # Página /receta/:id (useParams)
+    └── PaginaNoEncontrada.jsx  # Página para direcciones que no existen
+
 ```
 
 ## Dónde se cumple cada requisito
 
 | # | Requisito | Dónde |
 |---|-----------|-------|
-| 1 | 4 o más componentes propios | `src/components/` (6 componentes) |
+| 1 | 4 o más componentes propios | `src/components/` (8 componentes) |
 | 2 | Padre → hijo | `ListaRecetas` pasa `receta` y `esFavorita` a `TarjetaReceta` |
 | 3 | Hijo → padre | `TarjetaReceta` llama a `onAlternarFavorita(id)`; `FormularioReceta` llama a `onAnadir(receta)` |
 | 4 | Estado visible | `useState` de favoritas → contador «Favoritas» de la cabecera |
