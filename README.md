@@ -97,5 +97,7 @@ src/
 
 ## Reparto del trabajo
 
-- **José Luis Martínez Fernández:** [qué hizo: estructura del proyecto, App.jsx y el estado, persistencia en localStorage…]
-- **Daniel López Cañete:** [qué hizo: el formulario con validación, los estilos, el README, los comentarios del código…]
+- **José Luis Martínez Fernández:** configuración del proyecto con Vite, datos iniciales y guardado en `localStorage`, los componentes de la lista y el buscador, el formulario con validación, `App.jsx` con el estado y los filtros, los estilos, las mejoras de móvil y accesibilidad y las capturas.
+- **Daniel López Cañete:** comentarios explicativos del código, revisión del README, React Router (página de cada receta y página 404), los estilos de esas páginas y los pasos de preparación en las recetas y el formulario.
+
+El código se hizo con ayuda de IA (Claude); el detalle está en el registro de uso de IA de la memoria.
